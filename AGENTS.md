@@ -15,7 +15,6 @@ Vanilla HTML/CSS/JS browser startpage (new-tab page). No build system, no bundle
 ## Key conventions
 
 - **No comments in code** unless the user explicitly asks.
-- **No `package.json` yet** -- this is a static site. If adding dependencies, create `package.json` first.
 - **Palette colors** are accessed via `CONFIG.palette.<color>` (e.g. `CONFIG.palette.green`, `CONFIG.palette.surface0`).
 - **Tabler Icons** are self-hosted in `src/fonts/` and `src/css/tabler-icons.min.css`. Use `icon` property names from Tabler (e.g. `brand-github`, `search`).
 - **Material Icons** are loaded from Google CDN. Used in weather and statusbar components.

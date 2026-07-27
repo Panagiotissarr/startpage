@@ -315,8 +315,8 @@ class Statusbar extends Component {
         max-width: 720px;
         height: 70vh;
         background: ${CONFIG.palette.base};
-        border-radius: 12px;
-        box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        border-radius: 10px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.50);
         display: flex;
         flex-direction: column;
         overflow: hidden;
@@ -331,23 +331,127 @@ class Statusbar extends Component {
         border-bottom: 1px solid ${CONFIG.palette.surface0};
       }
 
-      .ai-title { font-weight:700; color: ${CONFIG.palette.text}; }
+      .ai-title {
+        font-weight: 700;
+        font-size: 14px;
+        color: ${CONFIG.palette.text};
+        letter-spacing: 0.5px;
+      }
+
+      .ai-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .ai-controls button {
+        background: ${CONFIG.palette.mantle};
+        color: ${CONFIG.palette.overlay0};
+        border: none;
+        border-radius: 10px;
+        padding: 6px 10px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all .1s;
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .ai-controls button:hover {
+        background: ${CONFIG.palette.surface0};
+        color: ${CONFIG.palette.text};
+      }
 
       .ai-body {
         flex: 1 1 auto;
-        padding: 12px 16px;
+        padding: 16px;
         overflow-y: auto;
-        background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
       }
 
-      .ai-messages { display:flex; flex-direction:column; gap:8px; }
-      .ai-msg { padding:10px 12px; border-radius:8px; max-width:80%; }
-      .ai-msg.user { background: ${CONFIG.palette.surface0}; color: ${CONFIG.palette.text}; align-self:flex-end; }
-      .ai-msg.ai { background: rgba(255,255,255,0.02); color: ${CONFIG.palette.overlay0}; align-self:flex-start; }
+      .ai-messages {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
 
-      .ai-footer { padding: 10px; border-top:1px solid ${CONFIG.palette.surface0}; display:flex; gap:8px; }
-      .ai-input { flex:1; padding:10px; border-radius:8px; border:1px solid ${CONFIG.palette.surface0}; background:transparent; color:${CONFIG.palette.text}; }
-      .ai-send { padding:8px 12px; border-radius:8px; background:${CONFIG.palette.green}; color:#fff; border:none; cursor:pointer; }
+      .ai-msg {
+        padding: 10px 16px;
+        border-radius: 10px;
+        max-width: 75%;
+        font-size: 13px;
+        line-height: 1.5;
+        word-wrap: break-word;
+      }
+
+      .ai-msg.user {
+        background: ${CONFIG.palette.surface0};
+        color: ${CONFIG.palette.text};
+        align-self: flex-end;
+        box-shadow: 0 4px ${CONFIG.palette.mantle}, 0 5px 10px rgb(0 0 0 / 20%);
+      }
+
+      .ai-msg.ai {
+        background: ${CONFIG.palette.mantle};
+        color: ${CONFIG.palette.overlay1};
+        align-self: flex-start;
+        box-shadow: 0 4px ${CONFIG.palette.base}, 0 5px 10px rgb(0 0 0 / 20%);
+      }
+
+      .ai-msg.ai.thinking {
+        color: ${CONFIG.palette.overlay0};
+        font-style: italic;
+      }
+
+      .ai-footer {
+        padding: 12px 16px;
+        border-top: 1px solid ${CONFIG.palette.surface0};
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .ai-input {
+        flex: 1;
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 1px solid ${CONFIG.palette.surface0};
+        background: ${CONFIG.palette.mantle};
+        color: ${CONFIG.palette.text};
+        font-size: 13px;
+        font-family: 'JetBrains Mono', monospace;
+        outline: none;
+        transition: border-color .15s;
+      }
+
+      .ai-input:focus {
+        border-color: ${CONFIG.palette.green};
+      }
+
+      .ai-input::placeholder {
+        color: ${CONFIG.palette.overlay0};
+      }
+
+      .ai-send {
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: ${CONFIG.palette.green};
+        color: ${CONFIG.palette.base};
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 13px;
+        font-family: 'JetBrains Mono', monospace;
+        transition: filter .1s;
+        white-space: nowrap;
+      }
+
+      .ai-send:hover {
+        filter: brightness(1.1);
+      }
+
+      .ai-send:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
 
     `;
   }
@@ -388,16 +492,14 @@ class Statusbar extends Component {
             <div class="ai-header">
               <div class="ai-title">Assistant</div>
               <div class="ai-controls">
-                <button class="ai-load" title="Load Cloud.md">📁</button>
-                <input type="file" class="ai-file" accept=".md,text/markdown" style="display:none" />
-                <button class="ai-close" aria-label="Close">✕</button>
+                <button class="ai-close" title="Close">close</button>
               </div>
             </div>
             <div class="ai-body">
               <div class="ai-messages"></div>
             </div>
             <div class="ai-footer">
-              <input class="ai-input" placeholder="Message the assistant..." />
+              <input class="ai-input" placeholder="Ask something..." />
               <button class="ai-send">Send</button>
             </div>
           </div>
@@ -437,38 +539,12 @@ class Statusbar extends Component {
     const aiInput = this.shadow.querySelector('.ai-input');
     const aiSend = this.shadow.querySelector('.ai-send');
     const aiClose = this.shadow.querySelector('.ai-close');
-    const aiLoad = this.shadow.querySelector('.ai-load');
-    const aiFile = this.shadow.querySelector('.ai-file');
 
     if (aiInput) {
       aiInput.addEventListener('keydown', (e) => this.handleAIKeydown(e));
     }
     if (aiSend) aiSend.addEventListener('click', () => this.sendAIMessage());
     if (aiClose) aiClose.addEventListener('click', () => this.closeAIMenu());
-
-    // Load docs button -> open hidden file picker
-    if (aiLoad && aiFile) {
-      aiLoad.addEventListener('click', () => aiFile.click());
-      aiFile.addEventListener('change', (ev) => {
-        const f = ev.target.files && ev.target.files[0];
-        if (!f) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const contents = reader.result;
-            localStorage.setItem('cloudDocs', contents);
-            this.aiDocs = contents;
-            this.aiMessages.push({role:'ai', text: 'Loaded Cloud.md from file and saved to localStorage.'});
-            this.renderAIMessages();
-          } catch (e) {
-            console.error('Failed to load Cloud.md', e);
-            this.aiMessages.push({role:'ai', text: 'Failed to load Cloud.md from file.'});
-            this.renderAIMessages();
-          }
-        };
-        reader.readAsText(f);
-      });
-    }
 
     if (aiOverlay) {
       aiOverlay.addEventListener('click', (e) => {
@@ -501,17 +577,12 @@ class Statusbar extends Component {
 
     const isVisible = overlay.classList.toggle('visible');
     if (isVisible) {
-      // initialize AI if first time
       if (!this.aiInitialized) {
         await this.initAI();
         this.aiInitialized = true;
       }
       const input = this.shadow.querySelector('.ai-input');
-      if (input) {
-        // if token missing, prompt user to paste it
-        input.placeholder = this.aiToken ? 'Message the assistant...' : 'Paste cloud token here and press Enter';
-        input.focus();
-      }
+      if (input) input.focus();
     }
   }
 
@@ -556,82 +627,8 @@ class Statusbar extends Component {
 
   /* AI Chat helpers */
   async initAI() {
-    // Load token from localStorage if present
-    try {
-      this.aiToken = localStorage.getItem('cloudToken') || null;
-    } catch (e) {
-      this.aiToken = null;
-    }
-
-    // Prefer any docs stored in localStorage (uploaded via UI) to avoid needing HTTP server
-    let docs = null;
-    try {
-      docs = localStorage.getItem('cloudDocs');
-    } catch (e) {
-      docs = null;
-    }
-
-    this.fetchError = null;
-
-    if (!docs) {
-      // try fetching docs Cloud.md from relative path (avoid leading slash so it works when served)
-      const tryFetch = async (path) => {
-        try {
-          const res = await fetch(path);
-          if (res.ok) return await res.text();
-        } catch (err) {
-          throw err;
-        }
-        return '';
-      };
-
-      try {
-        docs = (await tryFetch('Cloud.md')) || (await tryFetch('cloud.md')) || '';
-      } catch (e) {
-        // Likely CORS/FILE protocol error when page opened with file://
-        docs = '';
-        this.fetchError = e;
-      }
-    }
-
-    this.aiDocs = docs || '';
-    // attempt to extract a cloud API base URL from the docs (if present)
-    this.cloudApiBase = null;
-    try {
-      const m = (this.aiDocs || '').match(/https?:\/\/[\w\-\.:%@\/=\?\&]+?\/functions\/v1\/api/i);
-      if (m) {
-        this.cloudApiBase = m[0].trim();
-        try { localStorage.setItem('cloudApiBase', this.cloudApiBase); } catch (e) {}
-      } else {
-        // also allow explicit override stored earlier
-        try { this.cloudApiBase = localStorage.getItem('cloudApiBase') || null; } catch (e) { this.cloudApiBase = null; }
-      }
-    } catch (e) { this.cloudApiBase = null; }
-
-    // seed assistant with a system doc message
     this.aiMessages = [];
-
-    if (!this.aiToken) {
-      // instruct user to paste token
-      this.aiMessages.push({role:'ai', text: 'No cloud token found. Please paste your cloud token into the message box and press Enter. It will be saved to local storage.'});
-    }
-
-    if (this.aiDocs) {
-      this.aiMessages.push({role:'ai', text: 'AI docs loaded. Type to start chatting. (Docs are available via the assistant)'});
-      this.aiMessages.push({role:'ai', text: this.aiDocs});
-    } else {
-      let msg = 'No Cloud.md found.';
-      if (this.fetchError) {
-        msg += ' To load Cloud.md, either upload it (📁) or serve the site over HTTP (not file://). Example: from project root run `python -m http.server 8000` and open http://localhost:8000/.';
-      } else if (this.aiToken) {
-        msg += ' Assistant initialized with your token.';
-      } else {
-        msg += ' You can still chat after providing a cloud token.';
-      }
-      if (this.cloudApiBase) msg += ` Cloud API base detected: ${this.cloudApiBase}`;
-      this.aiMessages.push({role:'ai', text: msg});
-    }
-
+    this.aiMessages.push({role:'ai', text: 'Ask me anything.'});
     this.renderAIMessages();
   }
 
@@ -642,10 +639,10 @@ class Statusbar extends Component {
     (this.aiMessages || []).forEach(msg => {
       const el = document.createElement('div');
       el.className = 'ai-msg ' + (msg.role === 'user' ? 'user' : 'ai');
+      if (msg.thinking) el.classList.add('thinking');
       el.textContent = msg.text;
       container.appendChild(el);
     });
-    // scroll to bottom
     container.parentElement.scrollTop = container.parentElement.scrollHeight;
   }
 
@@ -657,90 +654,59 @@ class Statusbar extends Component {
     if (e.key === 'Escape') this.closeAIMenu();
   }
 
-        async sendAIMessage() {
-      const input = this.shadow.querySelector('.ai-input');
-      const sendBtn = this.shadow.querySelector('.ai-send');
-      if (!input) return;
-      const text = input.value.trim();
-      if (!text) return;
+  async sendAIMessage() {
+    const input = this.shadow.querySelector('.ai-input');
+    const sendBtn = this.shadow.querySelector('.ai-send');
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
 
-      // If token not set, treat the first message as the token and store it
-      if (!this.aiToken) {
-        try {
-          localStorage.setItem('cloudToken', text);
-          this.aiToken = text;
-        } catch (e) {
-          console.error('Failed to save cloud token to localStorage', e);
-          this.aiMessages.push({role:'ai', text: 'Error saving token to local storage.'});
-          this.renderAIMessages();
-          return;
-        }
+    this.aiMessages.push({role:'user', text});
+    this.renderAIMessages();
+    input.value = '';
 
-        // acknowledge token saved
-        this.aiMessages.push({role:'user', text: '*** (token provided)'});
-        this.aiMessages.push({role:'ai', text: 'Cloud token saved to local storage. You can now chat with the assistant.'});
-        input.value = '';
-        this.renderAIMessages();
-        return;
+    const thinking = {role:'ai', text: 'Thinking...', thinking: true};
+    this.aiMessages.push(thinking);
+    this.renderAIMessages();
+
+    if (sendBtn) sendBtn.disabled = true;
+
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, use_data_feed: true, system_prompt: 'You are a helpful assistant.' })
+      });
+
+      if (!resp.ok) {
+        const errText = await resp.text();
+        throw new Error(`API error ${resp.status}: ${errText}`);
       }
 
-      // append user message locally
-      this.aiMessages.push({role:'user', text});
-      this.renderAIMessages();
-      input.value = '';
-
-      // Show a temporary 'thinking' message
-      const thinking = {role:'ai', text: '…'};
-      this.aiMessages.push(thinking);
-      this.renderAIMessages();
-
-      if (sendBtn) sendBtn.disabled = true;
-
+      let reply;
       try {
-        // Send request to local proxy endpoint (/api/chat). Server handles CLOUD_API_BASE and key.
-        const apiUrl = '/api/chat';
-        const payload = { message: text, use_data_feed: true, system_prompt: 'You are a helpful assistant.' };
-
-        const resp = await fetch(apiUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (!resp.ok) {
-          const errText = await resp.text();
-          throw new Error(`Cloud API error ${resp.status}: ${errText}`);
-        }
-
-        // prefer JSON response; otherwise stringify
-        let reply;
-        try {
-          const data = await resp.json();
-          reply = (data && (data.answer || data.result || data.output || data.message || data.response || data.text)) || JSON.stringify(data);
-        } catch (e) {
-          reply = await resp.text();
-        }
-
-        const idx = this.aiMessages.indexOf(thinking);
-        if (idx !== -1) this.aiMessages.splice(idx, 1, {role:'ai', text: reply});
-        else this.aiMessages.push({role:'ai', text: reply});
-
-        this.renderAIMessages();
-
+        const data = await resp.json();
+        reply = (data && (data.answer || data.result || data.output || data.message || data.response || data.text)) || JSON.stringify(data);
       } catch (e) {
-        console.error('AI request failed', e);
-        // replace thinking message with error
-        const idx = this.aiMessages.indexOf(thinking);
-        const msg = `AI request failed: ${e.message}`;
-        if (idx !== -1) this.aiMessages.splice(idx, 1, {role:'ai', text: msg});
-        else this.aiMessages.push({role:'ai', text: msg});
-        this.renderAIMessages();
-      } finally {
-        if (sendBtn) sendBtn.disabled = false;
+        reply = await resp.text();
       }
+
+      const idx = this.aiMessages.indexOf(thinking);
+      if (idx !== -1) this.aiMessages.splice(idx, 1, {role:'ai', text: reply});
+      else this.aiMessages.push({role:'ai', text: reply});
+
+      this.renderAIMessages();
+    } catch (e) {
+      console.error('AI request failed', e);
+      const idx = this.aiMessages.indexOf(thinking);
+      const msg = `Request failed: ${e.message}`;
+      if (idx !== -1) this.aiMessages.splice(idx, 1, {role:'ai', text: msg});
+      else this.aiMessages.push({role:'ai', text: msg});
+      this.renderAIMessages();
+    } finally {
+      if (sendBtn) sendBtn.disabled = false;
     }
+  }
 
   performBraveSearch() {
     const input = this.shadow.querySelector('.spotlight-search-input');
