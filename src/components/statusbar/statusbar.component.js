@@ -63,8 +63,7 @@ class Statusbar extends Component {
       #tabs ul li:not(:last-child) {
           width: 35px;
           text-align: center;
-          font: 700 14px JetBrainsMono Nerd Font;
-          src: url(../fonts/jetbrains-mono.ttf);
+          font: 700 14px "JetBrains Mono", monospace;
           color: ${CONFIG.palette.overlay0};
           padding: 6px 0;
           transition: all .1s;
@@ -255,7 +254,7 @@ class Statusbar extends Component {
         color: ${CONFIG.palette.text};
         font-size: 18px;
         outline: none;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: "JetBrains Mono", monospace;
         border-bottom: 1px solid ${CONFIG.palette.surface0};
       }
 
@@ -320,7 +319,7 @@ class Statusbar extends Component {
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: "JetBrains Mono", monospace;
       }
 
       .ai-header {
@@ -353,7 +352,7 @@ class Statusbar extends Component {
         cursor: pointer;
         font-size: 13px;
         transition: all .1s;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: "JetBrains Mono", monospace;
       }
 
       .ai-controls button:hover {
@@ -417,7 +416,7 @@ class Statusbar extends Component {
         background: ${CONFIG.palette.mantle};
         color: ${CONFIG.palette.text};
         font-size: 13px;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: "JetBrains Mono", monospace;
         outline: none;
         transition: border-color .15s;
       }
@@ -439,7 +438,7 @@ class Statusbar extends Component {
         cursor: pointer;
         font-weight: 700;
         font-size: 13px;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: "JetBrains Mono", monospace;
         transition: filter .1s;
         white-space: nowrap;
       }

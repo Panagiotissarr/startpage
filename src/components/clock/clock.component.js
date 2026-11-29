@@ -16,8 +16,7 @@ class Clock extends Component {
     return `
         .clock-time {
             white-space: nowrap;
-            font: 300 9pt JetBrainsMono Nerd Font;
-            src: url(../fonts/jetbrains-mono.ttf);
+            font: 300 9pt "JetBrains Mono", monospace;
             color: ${CONFIG.palette.text};
             letter-spacing: .5px;
         }

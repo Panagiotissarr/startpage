@@ -75,7 +75,6 @@ class Tabs extends Component {
     return [
       this.resources.icons.material,
       this.resources.icons.tabler,
-      this.resources.fonts.raleway,
       this.resources.libs.awoo,
     ];
   }
@@ -225,8 +224,7 @@ class Tabs extends Component {
           background: linear-gradient(to top, rgb(50 48 47 / 90%), transparent);
           color: var(--flavour);
           letter-spacing: 1px;
-          font: 700 24px JetBrainsMono Nerd Font;
-          src: url(../fonts/jetbrains-mono.ttf);
+          font: 700 24px "JetBrains Mono", monospace;
           text-align: center;
           flex-wrap: wrap;
           word-break: break-all;
@@ -248,8 +246,7 @@ class Tabs extends Component {
           font-weight: 600;
           letter-spacing: 1px;
           text-transform: uppercase;
-          font: 700 14px JetBrainsMono Nerd Font;
-          src: url(../fonts/jetbrains-mono.ttf);
+          font: 700 14px "JetBrains Mono", monospace;
       }
 
       .categories .link-icon {
