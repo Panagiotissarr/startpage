@@ -183,8 +183,7 @@ class Tabs extends Component {
       .categories ul .links a {
           color: ${CONFIG.palette.text};
           text-decoration: none;
-          font: 700 18px JetBrainsMono Nerd Font;
-          src: url(../fonts/jetbrains-mono.ttf);
+          font: 700 18px "JetBrains Mono", monospace;
           transition: all .1s;
           display: inline-flex;
           align-items: center;
