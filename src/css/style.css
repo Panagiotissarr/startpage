@@ -10,36 +10,32 @@
   text-decoration: none;
   text-rendering: optimizeLegibility;
 
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
 
-  -webkit-font-smoothing: subpixel-antialiased;
-  -moz-font-smoothing: subpixel-antialiased;
-  -ms-font-smoothing: subpixel-antialiased;
-  -o-font-smoothing: subpixel-antialiased;
+  font-family: "JetBrains Mono", monospace !important;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
   -webkit-user-select: none;
-  -webkit-user-drag: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  -o-user-select: none;
   user-select: none;
+  -webkit-user-drag: none;
+}
+
+*,
+*::before,
+*::after {
+  font-family: "JetBrains Mono", monospace !important;
 }
 
 *:not(:defined) {
   display: none;
 }
 
-html, body, :root {
-  font-family: 'JetBrains Mono', monospace !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Force all elements to use JetBrains Mono to override component-specific font settings */
-* , *::before, *::after {
-  font-family: 'JetBrains Mono', monospace !important;
+html,
+body,
+:root {
+  font-family: "JetBrains Mono", monospace !important;
 }
 
 body {
