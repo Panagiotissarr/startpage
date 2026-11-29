@@ -1,14 +1,25 @@
 const RenderedComponents = {};
 
+const FONT_FAMILY = '"JetBrains Mono", monospace';
+
+const FORCED_FONT_STYLE = `
+  :host, *, *::before, *::after {
+    font-family: ${FONT_FAMILY} !important;
+  }
+
+  .material-icons, .material-icons::before, .material-icons::after {
+    font-family: "Material Icons" !important;
+  }
+
+  .ti, .ti::before, .ti::after {
+    font-family: "tabler-icons" !important;
+  }
+`;
+
 class Component extends HTMLElement {
   refs = {};
 
   resources = {
-    fonts: {
-      roboto: '<link href="https://fonts.googleapis.com/css?family=Roboto:100,400,700" rel="stylesheet">',
-      nunito: '<link href="https://fonts.googleapis.com/css?family=Nunito:200" rel="stylesheet">',
-      raleway: '<link href="https://fonts.googleapis.com/css?family=Raleway:600" rel="stylesheet">',
-    },
     icons: {
       material:
         '<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">',
@@ -70,6 +81,8 @@ class Component extends HTMLElement {
     let html = this.getResources.join("\n");
 
     if (this.style()) html += `<style>${this.style()}</style>`;
+
+    html += `<style>${FORCED_FONT_STYLE}</style>`;
 
     return html;
   }

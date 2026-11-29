@@ -18,6 +18,7 @@ Vanilla HTML/CSS/JS browser startpage (new-tab page). No build system, no bundle
 - **Palette colors** are accessed via `CONFIG.palette.<color>` (e.g. `CONFIG.palette.green`, `CONFIG.palette.surface0`).
 - **Tabler Icons** are self-hosted in `src/fonts/` and `src/css/tabler-icons.min.css`. Use `icon` property names from Tabler (e.g. `brand-github`, `search`).
 - **Material Icons** are loaded from Google CDN. Used in weather and statusbar components.
+- **Font**: JetBrains Mono (variable, weights 100-800) is self-hosted in `src/fonts/` and declared in `src/css/fonts.css`. `Component.loadStyles()` injects a forced `font-family` rule into every shadow root, because global CSS does not pierce shadow DOM. Always write `"JetBrains Mono", monospace`, never `JetBrainsMono Nerd Font`. Icon classes (`.ti`, `.material-icons`) are excluded from the forced rule.
 
 ## Serverless functions (Vercel)
 
